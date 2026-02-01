@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sowjanya ❤️ A Special Surprise</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      animation: bgShift 10s infinite alternate;
+    }
+
+    @keyframes bgShift {
+      from { background-position: left; }
+      to { background-position: right; }
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 45px 35px;
+      border-radius: 25px;
+      text-align: center;
+      max-width: 420px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.3);
+      animation: popIn 1s ease;
+      position: relative;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff2f68;
+      margin-bottom: 10px;
+      font-size: 2.5em;
+    }
+
+    p {
+      color: #444;
+      font-size: 1.1em;
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      color: #ff2f68;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 14px 30px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4b5c, #ff2f68);
+      color: white;
+      box-shadow: 0 10px 20px rgba(255, 75, 92, 0.5);
+    }
+
+    #noBtn {
+      background: #eee;
+      color: #333;
+      position: absolute;
+    }
+
+    button:hover {
+      transform: scale(1.15);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      color: #ff2f68;
+      font-size: 20px;
+      animation: floatUp 5s linear infinite;
+    }
+
+    .sparkle {
+      position: absolute;
+      color: gold;
+      font-size: 15px;
+      animation: sparkle 2s linear infinite;
+    }
+
+    @keyframes sparkle {
+      from { opacity: 1; transform: scale(1) translateY(0); }
+      to { opacity: 0; transform: scale(2) translateY(-50px); }
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .finalMessage {
+      display: none;
+      font-size: 1.4em;
+      color: #ff2f68;
+      margin-top: 20px;
+      font-family: 'Pacifico', cursive;
+    }
+
+    .glow {
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff2f68; }
+      to { text-shadow: 0 0 30px #ff7eb3; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1 class="glow">Hey Sowjanya ❤️</h1>
+    <p>There’s something I’ve been wanting to tell you for a long time...</p>
+    <h2>Will you be my Valentine? 💖</h2>
+
+    <button id="yesBtn">Yes, I Will! 💕</button>
+    <button id="noBtn">No 🙈</button>
+
+    <div class="finalMessage" id="finalMessage">
+      You just made my heart skip a beat, Sowjanya 💘<br>
+      Thank you for making my world brighter every single day ✨
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const heartsContainer = document.getElementById("hearts");
+    const finalMessage = document.getElementById("finalMessage");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      finalMessage.style.display = "block";
+      startHearts();
+      startSparkles();
+    });
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        heartsContainer.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }, 250);
+    }
+
+    function startSparkles() {
+      setInterval(() => {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.innerText = "✨";
+        sparkle.style.left = Math.random() * 100 + "vw";
+        sparkle.style.top = Math.random() * 100 + "vh";
+        heartsContainer.appendChild(sparkle);
+
+        setTimeout(() => {
+          sparkle.remove();
+        }, 2000);
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
